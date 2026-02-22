@@ -6,41 +6,55 @@
     <style>
         body { background-color: #1a1a1a; color: white; font-family: sans-serif; display: flex; flex-direction: column; height: 100vh; margin: 0; }
         #chat { flex: 1; overflow-y: auto; padding: 20px; border-bottom: 1px solid #333; }
-        .rifki-msg { color: #00aaff; margin-bottom: 10px; }
-        .user-msg { color: #00ff88; margin-bottom: 10px; text-align: right; }
-        #input-area { padding: 20px; display: flex; }
-        input { flex: 1; padding: 10px; border-radius: 5px; border: none; background: #333; color: white; }
-        button { padding: 10px 20px; margin-left: 10px; background: #00aaff; border: none; color: white; border-radius: 5px; cursor: pointer; }
+        .rifki-msg { color: #00aaff; margin-bottom: 15px; font-weight: bold; }
+        .user-msg { color: #00ff88; margin-bottom: 15px; text-align: right; }
+        #input-area { padding: 20px; display: flex; background: #252525; }
+        input { flex: 1; padding: 12px; border-radius: 25px; border: none; background: #333; color: white; outline: none; }
+        button { padding: 10px 20px; margin-left: 10px; background: #00aaff; border: none; color: white; border-radius: 25px; cursor: pointer; font-weight: bold; }
     </style>
 </head>
 <body>
     <div id="chat">
-        <div class="rifki-msg">Rıfkı: Selam Ahmet! Web dünyasına hoş geldin. sjsjsj</div>
+        <div class="rifki-msg">Rıfkı: Selam Ahmet! Sesimi test etmek için bir şeyler yaz. sjsjsj</div>
     </div>
     <div id="input-area">
-        <input type="text" id="msg" placeholder="Bir şeyler yaz...">
+        <input type="text" id="msg" placeholder="Rıfkı'ya bir şeyler yaz..." onkeypress="if(event.keyCode==13) gonder()">
         <button onclick="gonder()">GÖNDER</button>
     </div>
 
     <script>
-        function gonder() {
-            let msgInput = document.getElementById("msg");
-            let chat = document.getElementById("chat");
-            if(msgInput.value == "") return;
+        // İŞTE RIFKI'YA SES VEREN SİHİRLİ KISIM BURASI
+        function konus(metin) {
+            window.speechSynthesis.cancel(); // Önceki konuşmayı sustur
+            let ses = new SpeechSynthesisUtterance(metin);
+            ses.lang = 'tr-TR'; 
+            ses.rate = 1.0; 
+            ses.pitch = 1.0;
+            window.speechSynthesis.speak(ses);
+        }
 
-            chat.innerHTML += `<div class="user-msg">Sen: ${msgInput.value}</div>`;
+        function gonder() {
+            let input = document.getElementById("msg");
+            let chat = document.getElementById("chat");
+            let yazi = input.value;
+            if(!yazi) return;
+
+            chat.innerHTML += `<div class="user-msg">Sen: ${yazi}</div>`;
             
-            // Rıfkı'nın zekası burada devreye giriyor
-            let cevap = "Seni duydum Ahmet, APK yolunda ilerliyoruz! 🚀";
-            if(msgInput.value.includes("selam")) cevap = "Selamlar reis, naber?";
-            if(msgInput.value.includes("oruç")) cevap = "Allah kabul etsin, az kaldı!";
+            let cevap = "Seni duydum Ahmet, her şey yolunda!";
+            let lower = yazi.toLowerCase();
+
+            if(lower.includes("selam")) cevap = "Selam Ahmet bey, hoş geldin kral! sjsjsj";
+            else if(lower.includes("naber")) cevap = "İyidir Ahmet, senden naber?";
+            else if(lower.includes("oruç")) cevap = "Allah kabul etsin, iftara ne var?";
 
             setTimeout(() => {
                 chat.innerHTML += `<div class="rifki-msg">Rıfkı: ${cevap}</div>`;
                 chat.scrollTop = chat.scrollHeight;
+                konus(cevap); // RIFKI ARTIK KONUŞUYOR
             }, 500);
 
-            msgInput.value = "";
+            input.value = "";
         }
     </script>
 </body>
